@@ -1,7 +1,7 @@
 # Zinnia demo image - Django 5.2 LTS on Python 3.12
 # docker build -t zinnia . && docker run -p 8000:8000 \
 #   -e DJANGO_SECRET_KEY=... -e ZINNIA_LOAD_DEMO=1 zinnia
-FROM python:3.12-slim AS base
+FROM python:3.15-slim AS base
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
