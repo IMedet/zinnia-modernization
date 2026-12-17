@@ -1,3 +1,29 @@
+1.0.0 (2026-12-17)
+------------------
+
+Dependency modernization release (maintenance fork).
+
+* Django 3.0.4 -> 5.2.20 LTS through 3.2 and 4.2 LTS; Python 3.12 and 3.13
+  (``requires-python >= 3.10``, Django ``>= 4.2, < 6.0``)
+* Removed APIs replaced: ``url()``, ``{% load staticfiles %}``,
+  ``{% ifequal %}``, ``providing_args``, ``default_app_config``,
+  ``index_together`` (migration 0006 + squashed migration),
+  ``timezone.utc``, ``ChoiceField._set_choices``, pyparsing camelCase API
+* HTML preview truncation no longer depends on Django's ``Truncator``,
+  whose HTML output changed in Django 5.0
+* Vendored forks ``django-tagging 0.5.0+zinnia.1`` and
+  ``django-xmlrpc 0.1.8+zinnia.1``; ``pytz`` dropped
+* Packaging: ``pyproject.toml``, ``requirements/prod.txt`` / ``dev.txt``
+  (uv), removed zc.buildout and nose
+* Tests: Django test runner (``runtests.py --strict-warnings``), smoke
+  tests of every public page with the shipped templates, pagination test
+* Fixed: public pages and sitemap crashed on Django 3.0 (DEF-01, DEF-02),
+  pagination template (DEF-03), time-bomb tests
+* Security: pingback/ping fetch only http(s) URLs, tag widget escaping,
+  demo ``SECRET_KEY`` from the environment, 0 open bandit findings,
+  0 known vulnerabilities in the lock
+* CI: GitHub Actions (lint, 3-way test matrix, migrations, audit, Docker)
+
 0.20
 ----
 
