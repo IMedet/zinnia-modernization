@@ -1,62 +1,39 @@
-# Makefile for Zinnia
-#
-# Aim to simplify development and release process
-# Be sure you have run the buildout, before using this Makefile
+# Makefile for Zinnia - run inside the virtual environment
+# (see docs/development/environment.rst)
+PYTHON ?= python
 
-NO_COLOR	= \033[0m
-COLOR	 	= \033[32;01m
-SUCCESS_COLOR	= \033[35;01m
-
-all: kwalitee test docs clean package
-
-package:
-	@echo "$(COLOR)* Creating source package for Zinnia$(NO_COLOR)"
-	@python setup.py sdist
+.PHONY: test coverage kwalitee audit metrics lock demo package docker clean
 
 test:
-	@echo "$(COLOR)* Launching the tests suite$(NO_COLOR)"
-	@./bin/test
+	$(PYTHON) runtests.py --strict-warnings
 
 coverage:
-	@echo "$(COLOR)* Generating coverage report$(NO_COLOR)"
-	@./bin/cover
-
-sphinx:
-	@echo "$(COLOR)* Generating Sphinx documentation$(NO_COLOR)"
-	@./bin/docs
-
-docs: coverage sphinx
+	$(PYTHON) -m coverage run runtests.py --strict-warnings
+	$(PYTHON) -m coverage report
 
 kwalitee:
-	@echo "$(COLOR)* Running flake8$(NO_COLOR)"
-	@./bin/flake8 --show-source --statistics zinnia
-	@echo "$(SUCCESS_COLOR)* No kwalitee errors, Congratulations ! :)$(NO_COLOR)"
+	$(PYTHON) -m flake8 --show-source --statistics zinnia
+	$(PYTHON) -m bandit -q -r zinnia -x zinnia/tests -c pyproject.toml
 
-push-translations:
-	@echo "$(COLOR)* Generating english translation$(NO_COLOR)"
-	@cd zinnia && ../bin/demo makemessages --extension=html,xml,txt,py -l en
-	@echo "$(COLOR)* Pushing source translation to Transifex$(NO_COLOR)"
-	@tx push -s
-	@echo "$(COLOR)* Removing source translation$(NO_COLOR)"
-	@rm -rf zinnia/locale/en/
+audit:
+	$(PYTHON) -m pip_audit -r requirements/prod.txt --strict
 
-pull-translations:
-	@echo "$(COLOR)* Pulling translations from Transifex$(NO_COLOR)"
-	@tx pull -a -f --minimum-perc=50
-	@echo "$(COLOR)* Compiling translations$(NO_COLOR)"
-	@cd zinnia && ../bin/demo compilemessages
+metrics:
+	$(PYTHON) tools/metrics.py . metrics.json
 
-2to3:
-	@echo "$(COLOR)* Checking Py3 code$(NO_COLOR)"
-	@2to3 -x future -x dict -x map -x xrange -x imports -x import -x urllib -x print -x input zinnia/
+lock:
+	tools/lock.sh
+
+demo:
+	DJANGO_DEBUG=1 DJANGO_SECRET_KEY=dev-only $(PYTHON) demo/manage.py migrate
+	DJANGO_DEBUG=1 DJANGO_SECRET_KEY=dev-only $(PYTHON) demo/manage.py runserver
+
+package:
+	$(PYTHON) -m build
+
+docker:
+	docker build -t zinnia:latest .
 
 clean:
-	@echo "$(COLOR)* Removing useless files$(NO_COLOR)"
-	@find demo zinnia docs -type f \( -name "*.pyc" -o -name "\#*" -o -name "*~" \) -exec rm -f {} \;
-	@rm -f \#* *~
-	@rm -rf uploads
-
-mrproper: clean
-	@rm -rf docs/build/doctrees
-	@rm -rf docs/build/html
-	@rm -rf docs/coverage
+	rm -rf build dist .coverage htmlcov *.egg-info
+	find . -name '__pycache__' -prune -exec rm -rf {} +
