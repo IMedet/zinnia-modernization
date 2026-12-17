@@ -1,0 +1,65 @@
+# Release rehearsal 2026-12-17T18:03:06Z: clean venv (Python 3.12), pip install -r requirements/prod.txt + non-editable package, docker/entrypoint.sh, gunicorn
+Operations to perform:
+  Apply all migrations: admin, auth, contenttypes, django_comments, sessions, sites, tagging, zinnia
+Running migrations:
+14 objects imported automatically (use -v 2 for details).
+
+Installed 6 object(s) from 1 fixture(s)
+[2026-12-17 23:02:45 +0500] [4346] [INFO] Starting gunicorn 27.0.1
+[2026-12-17 23:02:45 +0500] [4346] [INFO] Listening at: http://0.0.0.0:8000 (4346)
+[2026-12-17 23:02:45 +0500] [4346] [INFO] Using worker: sync
+[2026-12-17 23:02:45 +0500] [4352] [INFO] Booting worker with pid: 4352
+[2026-12-17 23:02:45 +0500] [4353] [INFO] Booting worker with pid: 4353
+[2026-12-17 23:02:45 +0500] [4346] [INFO] Control socket listening at /root/.gunicorn/gunicorn.ctl
+127.0.0.1 - - [17/Dec/2026:19:02:49 +0100] "GET / HTTP/1.1" 301 0 "-" "curl/8.5.0"
+127.0.0.1 - - [17/Dec/2026:19:02:50 +0100] "GET /blog/ HTTP/1.1" 200 20623 "-" "curl/8.5.0"
+127.0.0.1 - - [17/Dec/2026:19:02:50 +0100] "GET /blog/2012/01/01/hello-world/ HTTP/1.1" 200 17627 "-" "curl/8.5.0"
+127.0.0.1 - - [17/Dec/2026:19:02:50 +0100] "GET /blog/categories/ HTTP/1.1" 200 10178 "-" "curl/8.5.0"
+127.0.0.1 - - [17/Dec/2026:19:02:50 +0100] "GET /blog/tags/ HTTP/1.1" 200 10287 "-" "curl/8.5.0"
+127.0.0.1 - - [17/Dec/2026:19:02:50 +0100] "GET /blog/authors/admin/ HTTP/1.1" 200 20850 "-" "curl/8.5.0"
+127.0.0.1 - - [17/Dec/2026:19:02:50 +0100] "GET /blog/search/?pattern=hello HTTP/1.1" 200 21467 "-" "curl/8.5.0"
+127.0.0.1 - - [17/Dec/2026:19:02:50 +0100] "GET /blog/feeds/ HTTP/1.1" 200 11363 "-" "curl/8.5.0"
+127.0.0.1 - - [17/Dec/2026:19:02:50 +0100] "GET /sitemap.xml HTTP/1.1" 200 580 "-" "curl/8.5.0"
+127.0.0.1 - - [17/Dec/2026:19:02:50 +0100] "GET /sitemap-blog.xml HTTP/1.1" 200 632 "-" "curl/8.5.0"
+127.0.0.1 - - [17/Dec/2026:19:02:50 +0100] "GET /admin/login/ HTTP/1.1" 200 4160 "-" "curl/8.5.0"
+127.0.0.1 - - [17/Dec/2026:19:02:50 +0100] "GET /static/zinnia/theme/css/screen.css HTTP/1.1" 200 0 "-" "curl/8.5.0"
+127.0.0.1 - - [17/Dec/2026:19:02:50 +0100] "GET /blog/2099/01/01/does-not-exist/ HTTP/1.1" 404 3549 "-" "curl/8.5.0"
+127.0.0.1 - - [17/Dec/2026:19:02:50 +0100] "POST /xmlrpc/ HTTP/1.1" 200 1074 "-" "curl/8.5.0"
+127.0.0.1 - - [17/Dec/2026:19:02:58 +0100] "GET /blog/ HTTP/1.1" 200 20623 "-" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+127.0.0.1 - - [17/Dec/2026:19:02:58 +0100] "GET /static/zinnia/theme/css/screen.css HTTP/1.1" 200 0 "http://localhost:8000/blog/" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+127.0.0.1 - - [17/Dec/2026:19:02:58 +0100] "GET /static/zinnia/theme/css/print.css HTTP/1.1" 200 0 "http://localhost:8000/blog/" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+127.0.0.1 - - [17/Dec/2026:19:02:58 +0100] "GET /static/zinnia/theme/img/background.gif HTTP/1.1" 200 0 "http://localhost:8000/static/zinnia/theme/css/screen.css" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+127.0.0.1 - - [17/Dec/2026:19:02:58 +0100] "GET /static/zinnia/theme/img/sitemap.png HTTP/1.1" 200 0 "http://localhost:8000/static/zinnia/theme/css/screen.css" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+127.0.0.1 - - [17/Dec/2026:19:02:58 +0100] "GET /static/zinnia/theme/img/rss.png HTTP/1.1" 200 0 "http://localhost:8000/static/zinnia/theme/css/screen.css" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+127.0.0.1 - - [17/Dec/2026:19:02:58 +0100] "GET /static/zinnia/theme/img/search.png HTTP/1.1" 200 0 "http://localhost:8000/static/zinnia/theme/css/screen.css" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+127.0.0.1 - - [17/Dec/2026:19:02:58 +0100] "GET /static/zinnia/theme/img/logo.png HTTP/1.1" 200 0 "http://localhost:8000/static/zinnia/theme/css/screen.css" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+127.0.0.1 - - [17/Dec/2026:19:02:58 +0100] "GET /static/zinnia/theme/img/breadcrumb.png HTTP/1.1" 200 0 "http://localhost:8000/static/zinnia/theme/css/screen.css" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+127.0.0.1 - - [17/Dec/2026:19:02:58 +0100] "GET /static/zinnia/theme/img/category.png HTTP/1.1" 200 0 "http://localhost:8000/static/zinnia/theme/css/screen.css" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+127.0.0.1 - - [17/Dec/2026:19:02:58 +0100] "GET /static/zinnia/theme/img/tags.png HTTP/1.1" 200 0 "http://localhost:8000/static/zinnia/theme/css/screen.css" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+127.0.0.1 - - [17/Dec/2026:19:02:58 +0100] "GET /static/zinnia/theme/img/shorturl.png HTTP/1.1" 200 0 "http://localhost:8000/static/zinnia/theme/css/screen.css" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+127.0.0.1 - - [17/Dec/2026:19:02:58 +0100] "GET /static/zinnia/theme/img/comments.png HTTP/1.1" 200 0 "http://localhost:8000/static/zinnia/theme/css/screen.css" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+127.0.0.1 - - [17/Dec/2026:19:02:58 +0100] "GET /static/zinnia/theme/img/bullet.png HTTP/1.1" 200 0 "http://localhost:8000/static/zinnia/theme/css/screen.css" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+127.0.0.1 - - [17/Dec/2026:19:02:58 +0100] "GET /static/zinnia/theme/img/favicon.ico HTTP/1.1" 200 0 "http://localhost:8000/blog/" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+127.0.0.1 - - [17/Dec/2026:19:02:58 +0100] "GET /blog/2012/01/01/hello-world/ HTTP/1.1" 200 17627 "-" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+[2026-12-17 23:03:05 +0500] [4346] [INFO] Handling signal: term
+[2026-12-17 19:03:05 +0100] [4352] [INFO] Worker exiting (pid: 4352)
+[2026-12-17 19:03:05 +0100] [4353] [INFO] Worker exiting (pid: 4353)
+[2026-12-17 23:03:05 +0500] [4346] [INFO] Worker (pid:4352) was sent SIGTERM!
+[2026-12-17 23:03:05 +0500] [4346] [INFO] Shutting down: Master
+
+# tools/smoke.sh http://127.0.0.1:8000
+OK   /                                        301 
+OK   /blog/                                   200 contains "Hello World !"
+OK   /blog/2012/01/01/hello-world/            200 contains "Hello World !"
+OK   /blog/categories/                        200 contains "Uncategorized"
+OK   /blog/tags/                              200 contains "welcome"
+OK   /blog/authors/admin/                     200 contains "Hello World !"
+OK   /blog/search/?pattern=hello              200 contains "Hello World !"
+OK   /blog/feeds/                             200 contains "Hello World !"
+OK   /sitemap.xml                             200 contains "sitemap-blog.xml"
+OK   /sitemap-blog.xml                        200 contains "hello-world"
+OK   /admin/login/                            200 contains "Django administration"
+OK   /static/zinnia/theme/css/screen.css      200 
+OK   /blog/2099/01/01/does-not-exist/         404 
+OK   /xmlrpc/ system.listMethods            pingback.ping, metaWeblog.newPost
+SMOKE TEST PASSED

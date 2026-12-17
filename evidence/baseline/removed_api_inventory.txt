@@ -1,0 +1,8 @@
+Deprecated / removed API (pattern)                         Removed in     Occurrences (files)
+from django.conf.urls import url                           Django 4.0     16 (16 files) + 3 in tests
+load staticfiles                                           Django 3.0     3 (3 files) + 0 in tests
+providing_args                                             Django 4.0     2 (1 files) + 0 in tests
+default_app_config                                         Django 4.1     1 (1 files) + 0 in tests
+timezone.utc                                               Django 5.0     2 (1 files) + 1 in tests
+index_together                                             Django 5.1     3 (3 files) + 0 in tests
+from __future__                                            py2 leftover   3 (3 files) + 1 in tests

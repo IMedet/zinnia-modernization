@@ -154,6 +154,9 @@ class PingBackTestCase(TestCase):
         response = self.server.pingback.ping('http://%s/' % self.site.domain,
                                              'http://%s/' % self.site.domain)
         self.assertEqual(response, 0)
+        # only http(s) sources are fetched (no local file read)
+        response = self.server.pingback.ping('file:///etc/passwd', target)
+        self.assertEqual(response, 0)
 
         # Error code 16 : The source URI does not exist.
         response = self.server.pingback.ping('http://external/', target)

@@ -47,7 +47,7 @@ Development
 .. toctree::
 
    development/contribution
-   development/buildout
+   development/environment
    development/tests
 
 References

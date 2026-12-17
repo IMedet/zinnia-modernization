@@ -1,0 +1,8 @@
+# Test and quality tools (input of dev.txt); tools/lock.sh compiles it
+# with the runtime lock as constraint, so both files agree.
+coverage
+flake8
+bandit
+pip-audit
+radon
+pylint

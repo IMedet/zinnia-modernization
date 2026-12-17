@@ -158,6 +158,13 @@ class MPTTFilteredSelectMultipleTestCase(TestCase):
             ]
         )
 
+    def test_render_tag_cannot_close_the_script(self):
+        widget = TagAutoComplete()
+        widget.get_tags = lambda: ['</script><script>alert(1)</script>']
+        output = widget.render('tag', '')
+        self.assertEqual(output.count('</script>'), 1)
+        self.assertIn('tags: ["\\u003C/script\\u003E\\u003Cscript', output)
+
     @override_settings(STATIC_URL='/s/')
     def test_media(self):
         medias = MPTTFilteredSelectMultiple('test', False).media

@@ -12,6 +12,10 @@ from tagging.models import Tag
 
 from zinnia.models import Entry
 
+JSON_SCRIPT_ESCAPES = {ord('>'): '\\u003E',
+                       ord('<'): '\\u003C',
+                       ord('&'): '\\u0026'}
+
 
 class MPTTFilteredSelectMultiple(widgets.FilteredSelectMultiple):
     """
@@ -94,12 +98,16 @@ class TagAutoComplete(widgets.AdminTextInputWidget):
         output.append('       width: "element",')
         output.append('       maximumInputLength: 50,')
         output.append('       tokenSeparators: [",", " "],')
-        output.append('       tags: %s' % json.dumps(self.get_tags()))
+        # escape <, > and & so a tag named '</script>' cannot close the
+        # script element (same escaping as django.utils.html.json_script)
+        tags = json.dumps(self.get_tags()).translate(JSON_SCRIPT_ESCAPES)
+        output.append('       tags: %s' % tags)
         output.append('     });')
         output.append('    });')
         output.append('}(django.jQuery));')
         output.append('</script>')
-        return mark_safe('\n'.join(output))
+        # name is the form field name; tags are escaped above
+        return mark_safe('\n'.join(output))  # nosec B308 B703
 
     @property
     def media(self):
