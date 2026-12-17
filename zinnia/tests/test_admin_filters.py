@@ -1,7 +1,6 @@
 """Test cases for Zinnia's admin filters"""
 from django.contrib.admin import ModelAdmin
 from django.contrib.admin import site
-from django.contrib.admin.views.main import ChangeList
 from django.contrib.auth.models import User
 from django.contrib.sites.models import Site
 from django.test import RequestFactory
@@ -67,13 +66,9 @@ class BaseListFilterTestCase(TestCase):
         deactivate()
 
     def get_changelist(self, request, model, modeladmin):
-        return ChangeList(
-            request, model, modeladmin.list_display,
-            modeladmin.list_display_links, modeladmin.list_filter,
-            modeladmin.date_hierarchy, modeladmin.search_fields,
-            modeladmin.list_select_related, modeladmin.list_per_page,
-            modeladmin.list_max_show_all, modeladmin.list_editable,
-            modeladmin, modeladmin.sortable_by)
+        # The ChangeList constructor gains arguments with Django releases
+        # (search_help_text in 4.0); the public factory stays stable.
+        return modeladmin.get_changelist_instance(request)
 
 
 @skip_if_custom_user
