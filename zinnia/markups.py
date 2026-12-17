@@ -50,13 +50,16 @@ def restructuredtext(value, settings=RESTRUCTUREDTEXT_SETTINGS):
     """
     try:
         from docutils.core import publish_parts
+        from docutils.writers.html4css1 import Writer
     except ImportError:
         warnings.warn("The Python docutils library isn't installed.",
                       RuntimeWarning)
         return value
 
     parts = publish_parts(source=force_bytes(value),
-                          writer_name='html4css1',
+                          # a Writer instance works on docutils 0.16-0.23;
+                          # writer_name is deprecated (removed in 2.0)
+                          writer=Writer(),
                           settings_overrides=settings)
     return force_str(parts['fragment'])
 
