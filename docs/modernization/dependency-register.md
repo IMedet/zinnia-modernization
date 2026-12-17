@@ -12,7 +12,7 @@ reported by pip-audit for the pinned version.
 | DEP-02 | Python | 3.8 – EOL 2024-10 | – | 3.12 and 3.13 | – | Upgraded with Django step 2; CI tests both |
 | DEP-03 | django-tagging | 0.5.0 (2020-03), abandoned | 0 | 0.5.0+zinnia.1 (vendored fork) | n/a | Fork (ADR 0001); exit plan: django-taggit (v2.0) |
 | DEP-04 | django-xmlrpc | 0.1.8 (2017-10), abandoned | 0 | 0.1.8+zinnia.1 (vendored fork) | n/a | Fork (ADR 0001); exit plan: stdlib `SimpleXMLRPCDispatcher` |
-| DEP-05 | django-contrib-comments | 1.9.2 (2019-12) | 0 | 2.2.0 (2022-01, last release) | 0 | Upgraded; **watch**: emits RemovedInDjango60Warning, blocks Django 6 |
+| DEP-05 | django-contrib-comments | 1.9.2 (2019-12) | 0 | 2.2.0 (2022-01, last release) | 0 | Upgraded; **watch**: no release since 2022, untested on Django 6 (emits RemovedInDjango60Warning about the URLField default scheme) |
 | DEP-06 | pyparsing | 2.4.6 | 0 | 3.3.4 | 0 | Upgraded; code moved to the snake_case API |
 | DEP-07 | nose (test runner) | 1.3.7 (2015), broken on Py ≥ 3.10 | – | removed | – | Replaced by Django's DiscoverRunner (`runtests.py`) |
 | DEP-08 | zc.buildout + versions.cfg | buildout 2.x | – | removed | – | Replaced by `pyproject.toml` + `requirements/*.txt` locked with uv |
