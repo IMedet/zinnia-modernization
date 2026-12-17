@@ -10,7 +10,9 @@ SECRET_KEY = 'secret-key'
 ROOT_URLCONF = 'zinnia.tests.implementations.urls.default'
 
 PASSWORD_HASHERS = [
-    'django.contrib.auth.hashers.SHA1PasswordHasher'
+    # SHA1PasswordHasher was removed in Django 5.1; MD5 is the fast
+    # hasher Django recommends for test suites.
+    'django.contrib.auth.hashers.MD5PasswordHasher'
 ]
 
 MIDDLEWARE = [

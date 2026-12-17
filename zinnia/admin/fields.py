@@ -39,10 +39,7 @@ class MPTTModelMultipleChoiceField(forms.ModelMultipleChoiceField):
             return '%s %s' % (prefix, label)
         return label
 
-    def _get_choices(self):
-        """
-        Override the _get_choices method to use MPTTModelChoiceIterator.
-        """
-        return MPTTModelChoiceIterator(self)
-
-    choices = property(_get_choices, forms.ChoiceField._set_choices)
+    # Django's documented hook for custom choice iterators. The former
+    # override rebuilt the 'choices' property from the private
+    # forms.ChoiceField._set_choices, which Django 5.0 removed.
+    iterator = MPTTModelChoiceIterator
