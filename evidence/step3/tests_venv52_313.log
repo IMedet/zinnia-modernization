@@ -1,0 +1,11 @@
+/home/claude/zin/venv52_313/lib/python3.13/site-packages/django_comments/forms.py:103: RemovedInDjango60Warning: The default scheme will be changed from 'http' to 'https' in Django 6.0. Pass the forms.URLField.assume_scheme argument to silence this warning, or set the FORMS_URLFIELD_ASSUME_HTTPS transitional setting to True to opt into using 'https' as the new default scheme.
+  url = forms.URLField(label=_("URL"), required=False)
+Found 308 test(s).
+Creating test database for alias 'default'...
+System check identified no issues (0 silenced).
+....................................................................................................................................................................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 308 tests in 3.257s
+
+OK
+Destroying test database for alias 'default'...
