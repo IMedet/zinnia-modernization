@@ -1,11 +1,11 @@
 """Preview for Zinnia"""
-from __future__ import division
+import re
 
 from bs4 import BeautifulSoup
+from bs4 import Comment
 
 from django.utils.functional import cached_property
 from django.utils.html import strip_tags
-from django.utils.text import Truncator
 
 from zinnia.settings import PREVIEW_MAX_WORDS
 from zinnia.settings import PREVIEW_MORE_STRING
@@ -69,10 +69,42 @@ class HTMLPreview(object):
 
     def truncate(self):
         """
-        Truncate the content with the Truncator object.
+        Truncate the HTML content after max_words words,
+        append the more string to the last displayed word
+        and drop everything after it.
+
+        Django 5.0 rewrote Truncator.words(html=True): it now strips
+        comments and puts the more string in the next element
+        ('<p>Hello World</p><p> ...</p>'), so the preview is built
+        with BeautifulSoup to keep the documented output.
         """
-        return Truncator(self.content).words(
-            self.max_words, self.more_string, html=True)
+        soup = BeautifulSoup(self.content, 'html.parser')
+        counted = 0
+        cut = None
+        for string in soup.find_all(string=True):
+            if isinstance(string, Comment):
+                continue
+            words = len(string.split())
+            if not words:
+                continue
+            if counted + words > self.max_words:
+                keep = self.max_words - counted
+                if keep:
+                    cut = (string, keep)
+                break
+            counted += words
+            cut = (string, words)
+        else:
+            return self.content
+
+        if cut is None:
+            return self.more_string.strip()
+        string, keep = cut
+        for element in list(string.next_elements):
+            element.extract()
+        last_word = list(re.finditer(r'\S+', string))[keep - 1]
+        string.replace_with(string[:last_word.end()] + self.more_string)
+        return str(soup)
 
     def split(self, splitter):
         """
@@ -81,7 +113,7 @@ class HTMLPreview(object):
         """
         soup = BeautifulSoup(self.content.split(splitter)[0],
                              'html.parser')
-        last_string = soup.find_all(text=True)[-1]
+        last_string = soup.find_all(string=True)[-1]
         last_string.replace_with(last_string.string + self.more_string)
         return soup
 
