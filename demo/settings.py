@@ -1,26 +1,60 @@
-"""Settings for Zinnia Demo"""
+"""Settings for Zinnia Demo
+
+Configuration comes from the environment (12-factor), so no secret is
+stored in the repository:
+
+DJANGO_SECRET_KEY     required, the process refuses to start without it
+DJANGO_DEBUG          '1' to enable debug mode (default: off)
+DJANGO_ALLOWED_HOSTS  comma-separated host names (default: localhost)
+DJANGO_DB_PATH        SQLite file (default: demo/demo.db)
+DJANGO_STATIC_ROOT    target of collectstatic (default: demo/static)
+DJANGO_MEDIA_ROOT     uploaded files (default: demo/media)
+DJANGO_HTTPS          '1' when served behind TLS: secure cookies, HSTS
+"""
 import os
+
+from django.core.exceptions import ImproperlyConfigured
 
 gettext = lambda s: s  # noqa
 
-DEBUG = True
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+try:
+    SECRET_KEY = os.environ['DJANGO_SECRET_KEY']
+except KeyError:
+    raise ImproperlyConfigured(
+        'Set the DJANGO_SECRET_KEY environment variable.') from None
+
+DEBUG = os.environ.get('DJANGO_DEBUG') == '1'
+
+ALLOWED_HOSTS = os.environ.get(
+    'DJANGO_ALLOWED_HOSTS', 'localhost,127.0.0.1').split(',')
 
 DATABASES = {'default':
              {'ENGINE': 'django.db.backends.sqlite3',
-              'NAME': os.path.join(os.path.dirname(__file__), 'demo.db')}
+              'NAME': os.environ.get('DJANGO_DB_PATH',
+                                     os.path.join(BASE_DIR, 'demo.db'))}
              }
+
+if os.environ.get('DJANGO_HTTPS') == '1':
+    SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
+    SECURE_SSL_REDIRECT = True
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
+    SECURE_HSTS_SECONDS = 3600
 
 TIME_ZONE = 'Europe/Paris'
 
 STATIC_URL = '/static/'
+STATIC_ROOT = os.environ.get('DJANGO_STATIC_ROOT',
+                             os.path.join(BASE_DIR, 'static'))
 
 MEDIA_URL = '/media/'
-
-SECRET_KEY = 'jo-1rzm(%sf)3#n+fb7h955yu$3(pt63abhi12_t7e^^5q8dyw'
+MEDIA_ROOT = os.environ.get('DJANGO_MEDIA_ROOT',
+                            os.path.join(BASE_DIR, 'media'))
 
 USE_TZ = True
 USE_I18N = True
-USE_L10N = True
 
 SITE_ID = 1
 
@@ -47,16 +81,17 @@ LANGUAGES = (
     ('tr', gettext('Turkish')),
     ('sv', gettext('Swedish')),
     ('is', gettext('Icelandic')),
-    ('hr_HR', gettext('Croatian')),
-    ('pt_BR', gettext('Brazilian Portuguese')),
-    ('fa_IR', gettext('Persian')),
-    ('fi_FI', gettext('Finnish')),
-    ('uk_UA', gettext('Ukrainian')),
+    ('hr', gettext('Croatian')),
+    ('pt-br', gettext('Brazilian Portuguese')),
+    ('fa', gettext('Persian')),
+    ('fi', gettext('Finnish')),
+    ('uk', gettext('Ukrainian')),
     ('zh-hans', gettext('Simplified Chinese')),
 )
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
+    'whitenoise.middleware.WhiteNoiseMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
