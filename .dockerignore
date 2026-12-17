@@ -1,0 +1,9 @@
+.git
+.github
+**/__pycache__
+**/*.egg-info
+*.db
+evidence
+docs
+node_modules
+.venv

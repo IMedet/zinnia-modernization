@@ -1,0 +1,18 @@
+# Runtime dependencies of the deployed blog (input of prod.txt).
+# Compile:  uv pip compile requirements/prod.in --python-version 3.12 -o requirements/prod.txt
+# The two vendored forks are appended to prod.txt by tools/lock.sh.
+django>=5.2,<6.0
+beautifulsoup4
+django-contrib-comments
+django-mptt
+mots-vides
+pillow
+pyparsing
+regex
+# markup languages offered by the demo
+docutils
+markdown
+textile
+# WSGI server and static files for the demo Docker image
+gunicorn
+whitenoise

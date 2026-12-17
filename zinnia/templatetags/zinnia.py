@@ -356,7 +356,8 @@ def get_gravatar(email, size=80, rating='g', default=None,
                           'https': 'https://secure'}
     url = '%s.gravatar.com/avatar/%s' % (
         gravatar_protocols[protocol],
-        md5(email.strip().lower().encode('utf-8')).hexdigest())
+        md5(email.strip().lower().encode('utf-8'),
+            usedforsecurity=False).hexdigest())
     options = {'s': size, 'r': rating}
     if default:
         options['d'] = default
@@ -404,7 +405,9 @@ def widont(value, autoescape=None):
     value = WIDONT_REGEXP.sub(replace, value)
     value = DOUBLE_SPACE_PUNCTUATION_WIDONT_REGEXP.sub(replace, value)
 
-    return mark_safe(value)
+    # the input was escaped above when autoescape is on, and only
+    # '&nbsp;' is added
+    return mark_safe(value)  # nosec B308 B703
 
 
 @register.filter

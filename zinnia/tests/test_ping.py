@@ -81,6 +81,10 @@ class ExternalUrlsPingerTestCase(TestCase):
             'http://google.com/', r.site_url), True)
         self.assertEqual(pinger.is_external_url(
             '/blog/', r.site_url), False)
+        self.assertEqual(pinger.is_external_url(
+            'file:///etc/passwd', r.site_url), False)
+        self.assertEqual(pinger.is_external_url(
+            'ftp://example.com/file', r.site_url), False)
 
     def test_find_external_urls(self):
         r = URLRessources()

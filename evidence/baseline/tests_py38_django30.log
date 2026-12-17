@@ -1,0 +1,64 @@
+$ nosetests --with-sfd --with-coverage --cover-package=zinnia zinnia   (Python 3.8, Django 3.0.4, 2020 pins)
+FAIL: test_is_actual (zinnia.tests.test_entry.EntryTestCase)
+FAIL: test_is_visible (zinnia.tests.test_entry.EntryTestCase)
+zinnia/admin/__init__.py                          9      0   100%
+zinnia/admin/category.py                         22      0   100%
+zinnia/admin/entry.py                           168      0   100%
+zinnia/admin/fields.py                           20      0   100%
+zinnia/admin/filters.py                          28      0   100%
+zinnia/admin/forms.py                            32      0   100%
+zinnia/admin/widgets.py                          62      0   100%
+zinnia/feeds.py                                 218      0   100%
+zinnia/models/__init__.py                         4      0   100%
+zinnia/models/author.py                          25      0   100%
+zinnia/models/category.py                        32      0   100%
+zinnia/models/entry.py                            3      0   100%
+zinnia/models_bases/__init__.py                  11      0   100%
+zinnia/models_bases/entry.py                    218      1    99%   99
+zinnia/sitemaps.py                               54      0   100%
+zinnia/templatetags/__init__.py                   0      0   100%
+zinnia/templatetags/zinnia.py                   234      0   100%
+zinnia/urls/__init__.py                          11      0   100%
+zinnia/urls/archives.py                          16      0   100%
+zinnia/urls/authors.py                            5      0   100%
+zinnia/urls/capabilities.py                       6      0   100%
+zinnia/urls/categories.py                         5      0   100%
+zinnia/urls/comments.py                           4      0   100%
+zinnia/urls/entries.py                            3      0   100%
+zinnia/urls/feeds.py                             13      0   100%
+zinnia/urls/quick_entry.py                        4      0   100%
+zinnia/urls/random.py                             3      0   100%
+zinnia/urls/search.py                             3      0   100%
+zinnia/urls/shortlink.py                          3      0   100%
+zinnia/urls/sitemap.py                            3      0   100%
+zinnia/urls/tags.py                               5      0   100%
+zinnia/urls/trackback.py                          3      0   100%
+zinnia/views/__init__.py                          0      0   100%
+zinnia/views/archives.py                         42      0   100%
+zinnia/views/authors.py                          24      0   100%
+zinnia/views/capabilities.py                     22      0   100%
+zinnia/views/categories.py                       27      0   100%
+zinnia/views/channels.py                         14      0   100%
+zinnia/views/comments.py                         21      0   100%
+zinnia/views/entries.py                          11      0   100%
+zinnia/views/mixins/__init__.py                   0      0   100%
+zinnia/views/mixins/archives.py                  59      0   100%
+zinnia/views/mixins/callable_queryset.py          7      0   100%
+zinnia/views/mixins/entry_cache.py                6      0   100%
+zinnia/views/mixins/entry_preview.py             10      0   100%
+zinnia/views/mixins/entry_protection.py          29      0   100%
+zinnia/views/mixins/prefetch_related.py          11      0   100%
+zinnia/views/mixins/templates.py                 69      0   100%
+zinnia/views/quick_entry.py                      40      0   100%
+zinnia/views/random.py                            7      0   100%
+zinnia/views/search.py                           24      0   100%
+zinnia/views/shortlink.py                         8      0   100%
+zinnia/views/sitemap.py                          10      0   100%
+zinnia/views/tags.py                             32      0   100%
+zinnia/views/trackback.py                        48      0   100%
+zinnia/xmlrpc/__init__.py                         3      0   100%
+zinnia/xmlrpc/metaweblog.py                     160      0   100%
+zinnia/xmlrpc/pingback.py                       102      0   100%
+TOTAL                                          2976      1    99%
+Ran 300 tests in 6.452s
+FAILED (failures=2)

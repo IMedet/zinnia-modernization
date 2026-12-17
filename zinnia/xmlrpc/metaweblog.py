@@ -1,8 +1,8 @@
 """XML-RPC methods of Zinnia metaWeblog API"""
 from datetime import datetime
 from datetime import timezone as dt_timezone
-from xmlrpc.client import DateTime
-from xmlrpc.client import Fault
+from xmlrpc.client import DateTime  # nosec B411 - see docs/adr/0003
+from xmlrpc.client import Fault  # nosec B411 - see docs/adr/0003
 
 from django.conf import settings
 from django.contrib.sites.models import Site

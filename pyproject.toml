@@ -1,0 +1,72 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "django-blog-zinnia"
+dynamic = ["version"]
+description = "A clear and powerful weblog application powered with Django"
+readme = "README.rst"
+license = { text = "BSD-3-Clause" }
+authors = [{ name = "Fantomas42", email = "fantomas42@gmail.com" }]
+keywords = ["django", "blog", "weblog", "zinnia", "post", "news"]
+requires-python = ">=3.10"
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Web Environment",
+    "Framework :: Django",
+    "Framework :: Django :: 4.2",
+    "Framework :: Django :: 5.2",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: BSD License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+# Lower bounds = oldest versions the code needs (API used), upper bound on
+# Django = next major release, which removes the APIs deprecated in 5.x.
+# django-tagging and django-xmlrpc are unmaintained: Zinnia needs the
+# patched forks in vendor/ (see docs/adr/0001-vendor-abandoned-dependencies.md).
+# The local version label makes pip refuse the broken PyPI releases.
+dependencies = [
+    "Django>=4.2,<6.0",
+    "beautifulsoup4>=4.12",
+    "django-contrib-comments>=2.2",
+    "django-mptt>=0.16",
+    "django-tagging==0.5.0+zinnia.1",
+    "django-xmlrpc==0.1.8+zinnia.1",
+    "mots-vides>=2015.5.11",
+    "pillow>=10.0",
+    "pyparsing>=3.0.9",
+    "regex>=2023.0",
+]
+
+[project.optional-dependencies]
+markdown = ["markdown>=3.4"]
+textile = ["textile>=4.0"]
+restructuredtext = ["docutils>=0.18"]
+
+[project.urls]
+Homepage = "https://github.com/Fantomas42/django-blog-zinnia"
+Changelog = "https://github.com/Fantomas42/django-blog-zinnia/blob/develop/CHANGELOG"
+
+[tool.setuptools.dynamic]
+version = { attr = "zinnia.__version__" }
+
+[tool.setuptools.packages.find]
+include = ["zinnia*"]
+
+[tool.coverage.run]
+source = ["zinnia"]
+omit = ["zinnia/tests/*", "zinnia/migrations/*", "zinnia/management/*"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+fail_under = 95
+exclude_lines = ["pragma: no cover"]
+
+[tool.bandit]
+exclude_dirs = ["zinnia/tests"]
