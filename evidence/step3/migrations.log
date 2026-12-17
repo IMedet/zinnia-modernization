@@ -1,28 +1,37 @@
-== new database on OLD (Django 4.2.30 / Python 3.12.13)
+== new database, current code, OLD (Django 4.2.30 / Python 3.12.13)
  [X] 0001_squashed_0006 (6 squashed migrations)
 No changes detected in app 'zinnia'
-== new database on NEW (Django 5.2.20 / Python 3.12.13)
+== new database, current code, NEW (Django 5.2.20 / Python 3.12.13)
  [X] 0001_squashed_0006 (6 squashed migrations)
 No changes detected in app 'zinnia'
-== database built on OLD up to 0005, then upgraded on NEW
+== database created by step-2-django-4.2 code on OLD (Django 4.2.30 / Python 3.12.13)
+ [X] 0001_initial
+ [X] 0002_lead_paragraph_and_image_caption
+ [X] 0003_publication_date
+ [X] 0004_on_delete_arg
+ [X] 0005_category_mptt_update
+composite indexes before the upgrade:
+zinnia_entry_slug_publication_date_8de07f28_idx(slug,publication_date)
+zinnia_entry_status_publication_date_start_publication_end_publication_b9d97cbc_idx(status,publication_date,start_publication,end_publication)
+== upgraded by the current code on NEW (Django 5.2.20 / Python 3.12.13)
 Operations to perform:
   Apply all migrations: zinnia
 Running migrations:
   Applying zinnia.0006_entry_indexes... OK
+composite indexes after the upgrade:
+zinnia_entr_slug_a9173b_idx(slug,publication_date)
+zinnia_entr_status_7aff0a_idx(status,publication_date,start_publication,end_publication)
 == rollback on NEW to 0005, then forward again
 Operations to perform:
   Target specific migration: 0005_category_mptt_update, from zinnia
 Running migrations:
   Rendering model states... DONE
   Unapplying zinnia.0006_entry_indexes... OK
-zinnia_entr_slug_a9173b_idx(slug,publication_date)
-zinnia_entr_status_7aff0a_idx(status,publication_date,start_publication,end_publication)
  [X] 0001_squashed_0006 (6 squashed migrations)
-== schema comparison (tables + indexes)
-fresh_OLD  27 statements
-fresh_NEW  27 statements
-upgrade    27 statements
-composite indexes:
-zinnia_entr_slug_a9173b_idx(slug,publication_date)
-zinnia_entr_status_7aff0a_idx(status,publication_date,start_publication,end_publication)
+== schema comparison (columns, foreign keys, indexes; column order and index names ignored)
+fresh_OLD  78 schema facts
+fresh_NEW  78 schema facts
+upgrade    78 schema facts
+composite index names, new vs upgraded database:
+  identical
 RESULT: identical schema on new and upgraded databases
