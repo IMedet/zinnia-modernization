@@ -1,0 +1,23 @@
+# Upgrade step 2: Django 4.2 LTS on Python 3.12 (verified: 308 tests OK)
+# compiled with: uv pip compile --python-version 3.12 (django>=4.2,<5.0, others latest)
+asgiref==3.14.0
+beautifulsoup4==4.15.0
+coverage==7.18.0
+django==4.2.30
+django-contrib-comments==2.2.0
+django-js-asset==5.0.0
+django-mptt==0.23.0
+docutils==0.23.1
+markdown==3.11.4
+mots-vides==2015.5.11
+nh3==0.3.8
+pillow==13.0.0
+pyparsing==3.3.4
+pytz==2026.6
+regex==2026.12.10
+soupsieve==4.1.5
+sqlparse==0.6.1
+textile==4.0.5
+typing-extensions==4.16.0
+./vendor/django-tagging
+./vendor/django-xmlrpc
