@@ -6,11 +6,7 @@ demo URLconf stopped working on the pinned Django version. These tests load
 the demo URLconf and the ``helloworld`` fixture and request every public
 page type through the real templates.
 
-Known defects of the baseline are recorded as strict expected failures;
-the commit that fixes a defect removes its marker.
 """
-from unittest import expectedFailure
-
 from django.contrib.auth import get_user_model
 from django.contrib.sites.models import Site
 from django.core.management import call_command
@@ -56,31 +52,25 @@ class PublicPagesTestCase(TestCase):
         self.assertEqual(response.status_code, 200, url)
         self.assertContains(response, text)
 
-    @expectedFailure  # DEF-01: {% load staticfiles %} removed in Django 3.0
     def test_entry_archive(self):
         self.assertPage('/blog/', 'Hello World !')
 
-    @expectedFailure  # DEF-01: {% load staticfiles %} removed in Django 3.0
     def test_entry_detail(self):
         self.assertPage('/blog/2012/01/01/hello-world/', 'Hello World !')
 
-    @expectedFailure  # DEF-01: {% load staticfiles %} removed in Django 3.0
     def test_category_and_tag_pages(self):
         self.assertPage('/blog/categories/', 'Uncategorized')
         self.assertPage('/blog/tags/', 'welcome')
 
-    @expectedFailure  # DEF-01: {% load staticfiles %} removed in Django 3.0
     def test_author_page(self):
         self.assertPage('/blog/authors/admin/', 'Hello World !')
 
-    @expectedFailure  # DEF-01: {% load staticfiles %} removed in Django 3.0
     def test_search(self):
         self.assertPage('/blog/search/?pattern=hello', 'Hello World !')
 
     def test_feeds(self):
         self.assertPage('/blog/feeds/', 'Hello World !')
 
-    @expectedFailure  # DEF-02: sitemap index reverses a removed dotted view path
     def test_sitemap(self):
         self.assertPage('/sitemap.xml', 'sitemap-blog.xml')
 

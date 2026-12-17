@@ -13,8 +13,8 @@
     {% endif %}
 
     {% for page_number in begin %}
-    <li class="page{% ifequal page.number page_number %} current{% endifequal %}">
-      {% ifequal page.number page_number %}
+    <li class="page{% if page.number == page_number %} current{% endif %}">
+      {% if page.number == page_number %}
       {{ page_number }}
       {% else %}
       <a href="?page={{ page_number }}{{ GET_string }}"
@@ -26,8 +26,8 @@
     {% if middle %}
     <li class="ellipsis">&hellip;</li>
     {% for page_number in middle %}
-    <li class="page{% ifequal page.number page_number %} current{% endifequal %}">
-      {% ifequal page.number page_number %}
+    <li class="page{% ifequal page.number page_number %} current{% endif %}">
+      {% if page.number == page_number %}
       {{ page_number }}
       {% else %}
       <a href="?page={{ page_number }}{{ GET_string }}"
@@ -40,7 +40,7 @@
     {% if end %}
     <li class="ellipsis">&hellip;</li>
     {% for page_number in end %}
-    <li class="page{% ifequal page.number page_number %} current{% endifequal %}">
+    <li class="page{% ifequal page.number page_number %} current{% endif %}">
       {% ifequal page.number page_number %}
       {{ page_number }}
       {% else %}
