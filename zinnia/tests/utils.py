@@ -1,6 +1,7 @@
 """Utils for Zinnia's tests"""
 import functools
 from datetime import datetime as original_datetime
+from datetime import timezone as dt_timezone
 from io import BytesIO
 from unittest import SkipTest
 from unittest import skipIf
@@ -41,7 +42,7 @@ def omniscient_datetime(*args):
     """
     d = original_datetime(*args)
     if settings.USE_TZ:
-        d = timezone.make_aware(d, timezone.utc)
+        d = timezone.make_aware(d, dt_timezone.utc)
     return d
 
 
