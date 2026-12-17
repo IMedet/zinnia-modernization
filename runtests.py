@@ -4,9 +4,16 @@
 Replaces the nose/zc.buildout runner (nose does not run on Python 3.10+).
 
 Usage:  python runtests.py [test labels...] [--database sqlite|postgres|mysql]
+                          [--strict-warnings]
+
+--strict-warnings turns every DeprecationWarning / PendingDeprecationWarning
+raised *from Zinnia's own modules* into an error, so CI fails as soon as the
+code uses an API scheduled for removal (warnings raised from third-party
+packages are still only reported).
 """
 import os
 import sys
+import warnings
 
 
 def main():
@@ -16,6 +23,11 @@ def main():
         index = args.index('--database')
         database = args[index + 1]
         del args[index:index + 2]
+    if '--strict-warnings' in args:
+        args.remove('--strict-warnings')
+        for category in (DeprecationWarning, PendingDeprecationWarning):
+            warnings.filterwarnings('error', category=category,
+                                    module=r'zinnia(\.|$)')
     os.environ.setdefault(
         'DJANGO_SETTINGS_MODULE',
         'zinnia.tests.implementations.%s' % database)
