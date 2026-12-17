@@ -18,8 +18,9 @@ as reviewed (`# nosec B411`).
 ## Reasons
 
 - Since CPython 3.7.1/3.8 the bundled expat (>= 2.4.1) rejects *billion laughs*
-  and *quadratic blowup*; this project requires Python >= 3.10 and the image
-  ships expat 2.8.1 (`python -c "import pyexpat; print(pyexpat.EXPAT_VERSION)"`).
+  and *quadratic blowup*; this project requires Python >= 3.10, and the
+  CPython 3.12/3.13 builds tested here ship expat 2.8.1
+  (`python -c "import pyexpat; print(pyexpat.EXPAT_VERSION)"`).
 - `xmlrpc.client` uses expat without external-entity resolution, so XXE and
   external DTD retrieval do not apply.
 - `xmlrpc.client.gzip_decode` limits decompressed size (20 MiB).
