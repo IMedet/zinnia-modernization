@@ -1,0 +1,59 @@
+{
+  "sloc": 4121,
+  "functions": 479,
+  "cc_avg": 2.12,
+  "cc_max": 20,
+  "cc_ge_6": 26,
+  "mi_avg": 86.0,
+  "mi_min": 41.0,
+  "worst_blocks": [
+    "create_q (20)",
+    "get_calendar_entries (16)",
+    "retrieve_breadcrumbs (15)",
+    "new_post (15)",
+    "edit_post (15)"
+  ],
+  "flake8_total": 2,
+  "flake8_by_code": {
+    "E741": 2
+  },
+  "pylint_score": 8.06,
+  "pylint_messages": 407,
+  "pylint_by_type": {
+    "convention": 131,
+    "error": 41,
+    "refactor": 140,
+    "warning": 95
+  },
+  "duplicate_code_blocks": 0,
+  "pylint_top_symbols": {
+    "consider-using-f-string": 88,
+    "super-with-arguments": 41,
+    "too-few-public-methods": 35,
+    "unused-argument": 34,
+    "no-member": 21,
+    "attribute-defined-outside-init": 20,
+    "useless-object-inheritance": 18,
+    "missing-class-docstring": 18,
+    "no-name-in-module": 16,
+    "too-many-ancestors": 14
+  },
+  "bandit_total": 11,
+  "bandit_by_severity": {
+    "MEDIUM": 6,
+    "HIGH": 5
+  },
+  "bandit_issues": [
+    "B703 zinnia/admin/widgets.py:102",
+    "B308 zinnia/admin/widgets.py:102",
+    "B411 zinnia/ping.py:7",
+    "B411 zinnia/ping.py:8",
+    "B310 zinnia/ping.py:159",
+    "B324 zinnia/templatetags/zinnia.py:359",
+    "B703 zinnia/templatetags/zinnia.py:407",
+    "B308 zinnia/templatetags/zinnia.py:407",
+    "B411 zinnia/xmlrpc/metaweblog.py:3",
+    "B411 zinnia/xmlrpc/metaweblog.py:4",
+    "B310 zinnia/xmlrpc/pingback.py:85"
+  ]
+}

@@ -1,0 +1,26 @@
+== commits per year
+      2 2009     424 2010     421 2011     505 2012     568 2013     661 2014     295 2015     122 2016     111 2017      23 2018       8 2019      15 2020 
+== top authors
+  2989	Fantomas42
+    19	Fache Julien
+    17	Julien Fache
+    14	Mark Young
+     9	Nick Jones
+== authors total: 73, commits: 3155
+== hotspots: non-merge commits touching file (non-test code)
+    116 zinnia/templatetags/zinnia_tags.py
+    112 zinnia/admin/entry.py
+     93 zinnia/feeds.py
+     65 zinnia/settings.py
+     64 zinnia/models.py
+     59 zinnia/management/commands/wp2zinnia.py
+     58 zinnia/__init__.py
+     52 zinnia/comparison.py
+== commits touching dependency/CI/build files
+setup.py 49
+versions.cfg 128
+buildout.cfg 97
+.travis.yml 51
+tox.ini 15
+== commits with 'django 2|django 3|compat|deprecat|warning' in message
+164
