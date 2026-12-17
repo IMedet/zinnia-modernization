@@ -1,0 +1,28 @@
+== new database on OLD (Django 4.2.30 / Python 3.12.13)
+ [X] 0001_squashed_0006 (6 squashed migrations)
+No changes detected in app 'zinnia'
+== new database on NEW (Django 5.2.20 / Python 3.12.13)
+ [X] 0001_squashed_0006 (6 squashed migrations)
+No changes detected in app 'zinnia'
+== database built on OLD up to 0005, then upgraded on NEW
+Operations to perform:
+  Apply all migrations: zinnia
+Running migrations:
+  Applying zinnia.0006_entry_indexes... OK
+== rollback on NEW to 0005, then forward again
+Operations to perform:
+  Target specific migration: 0005_category_mptt_update, from zinnia
+Running migrations:
+  Rendering model states... DONE
+  Unapplying zinnia.0006_entry_indexes... OK
+zinnia_entr_slug_a9173b_idx(slug,publication_date)
+zinnia_entr_status_7aff0a_idx(status,publication_date,start_publication,end_publication)
+ [X] 0001_squashed_0006 (6 squashed migrations)
+== schema comparison (tables + indexes)
+fresh_OLD  27 statements
+fresh_NEW  27 statements
+upgrade    27 statements
+composite indexes:
+zinnia_entr_slug_a9173b_idx(slug,publication_date)
+zinnia_entr_status_7aff0a_idx(status,publication_date,start_publication,end_publication)
+RESULT: identical schema on new and upgraded databases
