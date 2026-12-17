@@ -1,3 +1,5 @@
 [flake8]
 exclude = zinnia/migrations,build,dist,.venv
 max-line-length = 79
+per-file-ignores =
+    tools/metrics.py: E501

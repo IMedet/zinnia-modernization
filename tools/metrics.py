@@ -8,7 +8,6 @@ Tests and migrations are excluded. The same settings are used for the baseline a
 numbers are directly comparable.
 """
 import json
-import re
 import subprocess
 import sys
 from pathlib import Path
