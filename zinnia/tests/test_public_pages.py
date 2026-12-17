@@ -76,3 +76,45 @@ class PublicPagesTestCase(TestCase):
 
     def test_sitemap_section(self):
         self.assertPage('/sitemap-blog.xml', 'hello-world')
+
+
+@override_settings(ROOT_URLCONF='demo.urls', TEMPLATES=PUBLIC_TEMPLATES)
+class PaginatedPagesTestCase(TestCase):
+    """The pagination template is only used when there is a second page,
+    which the helloworld fixture never produces: render a long archive."""
+
+    @classmethod
+    def setUpTestData(cls):
+        from zinnia.managers import PUBLISHED
+        from zinnia.models.entry import Entry
+        disconnect_entry_signals()
+        disconnect_discussion_signals()
+        site = Site.objects.get_current()
+        for number in range(120):  # 12 pages of 10 entries
+            entry = Entry.objects.create(
+                title='Entry %s' % number, slug='entry-%s' % number,
+                status=PUBLISHED)
+            entry.sites.add(site)
+
+    @classmethod
+    def tearDownClass(cls):
+        super(PaginatedPagesTestCase, cls).tearDownClass()
+        Site.objects.clear_cache()
+
+    def test_pagination_blocks(self):
+        from zinnia.settings import PAGINATION
+        pages = -(-120 // PAGINATION)
+        # page 6 shows the three blocks: 1 ... 4-8 ... last
+        response = self.client.get('/blog/page/6/')
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'Page 6 of %s' % pages)
+        self.assertContains(response, '<li class="ellipsis">', count=2)
+        self.assertContains(response, '<li class="page current">', count=1)
+        self.assertContains(response, 'href="?page=%s"' % pages)
+
+    def test_first_and_last_page(self):
+        from zinnia.settings import PAGINATION
+        pages = -(-120 // PAGINATION)
+        self.assertContains(self.client.get('/blog/'), 'Page 1 of')
+        self.assertContains(self.client.get('/blog/page/%s/' % pages),
+                            'Page %s of %s' % (pages, pages))
