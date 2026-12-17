@@ -1,0 +1,13 @@
+Migration 0006 on SQLite, database created by the step-2-django-4.2 code (Django 4.2)
+and filled with 100,000 entries, upgraded by the 1.0.0 code on Django 5.2.20 / Python 3.12:
+
+  manage.py migrate zinnia           0.77 s total
+  manage.py showmigrations (startup) 0.48 s
+  => migration 0006                  about 0.3 s
+
+SQL executed (django.db.backends.schema log, SQLite has no ALTER INDEX ... RENAME):
+  DROP INDEX "zinnia_entry_status_publication_date_start_publication_end_publication_b9d97cbc_idx";
+  CREATE INDEX "zinnia_entr_status_7aff0a_idx" ON "zinnia_entry" ("status", "publication_date", "start_publication", "end_publication");
+  DROP INDEX "zinnia_entry_slug_publication_date_8de07f28_idx";
+  CREATE INDEX "zinnia_entr_slug_a9173b_idx" ON "zinnia_entry" ("slug", "publication_date");
+On PostgreSQL Django emits ALTER INDEX ... RENAME TO ... (catalog change only).

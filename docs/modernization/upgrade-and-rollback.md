@@ -21,8 +21,9 @@ environment (or the image), never the database.
 2. **Rehearse** on a copy of the database: run the new image with
    `DJANGO_DB_PATH` pointing at the copy, then `tools/smoke.sh`.
 3. **Deploy**: start the new image; the entrypoint runs `migrate`. The only
-   schema operation is `zinnia.0006_entry_indexes` (two index renames, no
-   table rebuild, no data change).
+   schema operation is `zinnia.0006_entry_indexes`: two index renames, no
+   table rebuild, no data change (PostgreSQL renames in the catalog; SQLite
+   drops and recreates the two indexes, about 0.3 s per 100,000 entries).
 4. **Verify**: `tools/smoke.sh https://<host>`, error rate and logs for
    30 minutes.
 
@@ -38,12 +39,15 @@ passed, backup restored once on the rehearsal host.
 | Data corruption (not expected) | Stop the service, restore the backup from step 1 | changes since the backup |
 
 Rollback was rehearsed: `tools/check_migrations.sh` (in CI on every push)
-applies 0006 on a database created by Django 4.2, rolls it back, applies it
-again and compares the schema with a new database
-(`evidence/step3/migrations.log`).
+creates a database with the code of the previous release
+(`step-2-django-4.2`) on Django 4.2, upgrades it with the current code on
+Django 5.2, rolls 0006 back, applies it again and compares the schema with
+new databases (`evidence/step3/migrations.log`).
 
 ## Known limits
 
 - Python 3.8 environments cannot run 1.0.0 (`requires-python >= 3.10`).
-- Django 6.0 is not supported yet: `django-contrib-comments` 2.2.0 uses
-  an API removed in 6.0 (DEP-05).
+- Django 6.x is outside the supported range (`< 6.0`): the code was not
+  tested on it, and django-contrib-comments (no release since 2022),
+  mots-vides and the two forks are unverified there (DEP-05, DEP-13).
+  Django 5.2 LTS receives security fixes until April 2028.

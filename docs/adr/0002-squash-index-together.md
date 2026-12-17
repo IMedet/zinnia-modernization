@@ -22,7 +22,10 @@ Django 5.1 removed `Meta.index_together`. Two consequences for Zinnia:
 - Declare the two composite indexes with `Meta.indexes`.
 - Generate migration `0006_entry_indexes` **on Django 4.2** (where
   `index_together` still works). It contains two `RenameIndex` operations
-  that only give the existing indexes stable names – no index is rebuilt.
+  that give the existing indexes stable names. PostgreSQL renames them in
+  the catalog; SQLite has no index rename, so Django drops and recreates
+  the two indexes (about 0.3 s for 100,000 entries,
+  evidence/step3/migration_timing.txt). No table is rebuilt, no data changes.
 - Squash 0001–0006 into `0001_squashed_0006` and edit it by hand:
   the composite indexes are created by `indexes=[...]` with the names used
   by 0006, the `RenameIndex` operations and the 0003 data migration (a no-op
@@ -43,12 +46,16 @@ Django 5.1 removed `Meta.index_together`. Two consequences for Zinnia:
 
 - New database on Django 4.2 and on 5.2: only `0001_squashed_0006` is applied,
   `makemigrations --check` reports no changes.
-- Existing database created on Django 4.2 at 0005, then upgraded on Django
-  5.2: `0006_entry_indexes` applies.
+- Existing database created by the previous release's code (tag
+  `step-2-django-4.2`, Django 4.2, auto-named indexes), then upgraded by the
+  new code on Django 5.2: `0006_entry_indexes` applies and gives the indexes
+  the same names a new database gets.
 - Rollback on 5.2 from 0006 to 0005 works (`RenameIndex` with `old_fields`
   is a no-op backwards; the indexes keep their new names and columns).
-- The full `zinnia_*` schema (tables + indexes) of the three databases is
-  identical.
+- The `zinnia_*` schema of the three databases is identical (columns with
+  type, NOT NULL, default and key; foreign keys; indexes and their names).
+  Only the column order differs on the upgraded SQLite database, because
+  SQLite rebuilds a table on `AlterField` (migration 0003).
 
 ## Consequences
 
