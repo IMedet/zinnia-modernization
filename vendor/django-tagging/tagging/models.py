@@ -5,7 +5,12 @@ from django.contrib.contenttypes.fields import GenericForeignKey
 from django.contrib.contenttypes.models import ContentType
 from django.db import connection
 from django.db import models
-from django.utils.encoding import smart_text
+try:
+    from django.core.exceptions import FullResultSet
+except ImportError:  # Django < 4.2
+    class FullResultSet(Exception):
+        pass
+from django.utils.encoding import smart_str
 from django.utils.translation import gettext_lazy as _
 
 from tagging import settings
@@ -175,7 +180,11 @@ class TagManager(models.Manager):
         Passing a value for ``min_count`` implies ``counts=True``.
         """
         compiler = queryset.query.get_compiler(using=queryset.db)
-        where, params = compiler.compile(queryset.query.where)
+        try:
+            where, params = compiler.compile(queryset.query.where)
+        except FullResultSet:
+            # Django >= 4.2 raises it for an empty WHERE (matches all rows)
+            where, params = '', []
         extra_joins = ' '.join(compiler.get_from_clause()[0][1:])
 
         if where:
@@ -519,4 +528,4 @@ class TaggedItem(models.Model):
         verbose_name_plural = _('tagged items')
 
     def __str__(self):
-        return '%s [%s]' % (smart_text(self.object), smart_text(self.tag))
+        return '%s [%s]' % (smart_str(self.object), smart_str(self.tag))
