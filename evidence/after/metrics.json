@@ -1,0 +1,42 @@
+{
+  "sloc": 4160,
+  "functions": 478,
+  "cc_avg": 2.15,
+  "cc_max": 20,
+  "cc_ge_6": 27,
+  "mi_avg": 86.0,
+  "mi_min": 41.0,
+  "worst_blocks": [
+    "create_q (20)",
+    "get_calendar_entries (16)",
+    "retrieve_breadcrumbs (15)",
+    "new_post (15)",
+    "edit_post (15)"
+  ],
+  "flake8_total": 0,
+  "flake8_by_code": {},
+  "pylint_score": 8.43,
+  "pylint_messages": 385,
+  "pylint_by_type": {
+    "convention": 131,
+    "error": 20,
+    "refactor": 140,
+    "warning": 94
+  },
+  "duplicate_code_blocks": 0,
+  "pylint_top_symbols": {
+    "consider-using-f-string": 88,
+    "super-with-arguments": 41,
+    "too-few-public-methods": 35,
+    "unused-argument": 34,
+    "attribute-defined-outside-init": 20,
+    "no-member": 18,
+    "useless-object-inheritance": 18,
+    "missing-class-docstring": 18,
+    "too-many-ancestors": 14,
+    "import-outside-toplevel": 11
+  },
+  "bandit_total": 0,
+  "bandit_by_severity": {},
+  "bandit_issues": []
+}

@@ -1,0 +1,4 @@
+      4 Warning: django.utils.http.is_safe_url() is deprecated in favor of url_has_allowed_host_and_scheme(
+      2 DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprec
+      1 DeprecationWarning: the imp module is deprecated in favour of importlib; see the module's documentation for al
+      1 DeprecationWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resour
