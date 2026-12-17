@@ -12,6 +12,7 @@ the commit that fixes a defect removes its marker.
 from unittest import expectedFailure
 
 from django.contrib.auth import get_user_model
+from django.contrib.sites.models import Site
 from django.core.management import call_command
 from django.test import TestCase
 from django.test import override_settings
@@ -42,6 +43,13 @@ class PublicPagesTestCase(TestCase):
         get_user_model().objects.create_superuser(
             'admin', 'admin@example.com', 'password')
         call_command('loaddata', 'helloworld', verbosity=0)
+
+    @classmethod
+    def tearDownClass(cls):
+        super(PublicPagesTestCase, cls).tearDownClass()
+        # The fixture renames Site 1; the database change is rolled back but
+        # Django's in-memory site cache is not, which leaks into other tests.
+        Site.objects.clear_cache()
 
     def assertPage(self, url, text):
         response = self.client.get(url)
