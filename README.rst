@@ -2,7 +2,33 @@
 Django Blog Zinnia |latest-version|
 ===================================
 
-|travis-develop| |coverage-develop|
+Modernized fork (2026)
+======================
+
+This repository is a maintenance fork of Zinnia 0.20 (last upstream commit
+2020-03-09), modernized as a course project (SFT7303, topic 14: dependency
+modernization and upgrade management):
+
+* Django 3.0 → **5.2 LTS** in three LTS steps, Python 3.8 → **3.12 / 3.13**
+* 181 known vulnerabilities in the 2020 pins → **0** (pip-audit)
+* nose, zc.buildout and Travis CI replaced by Django's test runner,
+  ``pyproject.toml`` + locked ``requirements/*.txt`` and GitHub Actions
+* abandoned ``django-tagging`` and ``django-xmlrpc`` kept as patched forks
+  in ``vendor/`` (`ADR 0001 <docs/adr/0001-vendor-abandoned-dependencies.md>`_)
+* demo configured from the environment, Docker image, HTTP smoke test
+
+Quick start::
+
+  $ uv venv -p 3.12 .venv && source .venv/bin/activate
+  $ uv pip install -r requirements/dev.txt -e .
+  $ make test                       # 311 tests, --strict-warnings
+  $ docker build -t zinnia . && docker run -p 8000:8000 \
+      -e DJANGO_SECRET_KEY=$(openssl rand -base64 48) -e ZINNIA_LOAD_DEMO=1 zinnia
+
+See `dependency register <docs/modernization/dependency-register.md>`_,
+`upgrade and rollback runbook <docs/modernization/upgrade-and-rollback.md>`_
+and ``CHANGELOG``.
+
 
 Simple yet powerful and really extendable application for managing a blog
 within your Django Web site.
@@ -78,17 +104,9 @@ More information and help available at these URLs:
 
 * `Code repository`_
 * `Documentation`_
-* `Travis CI server`_
-* `Coverage report`_
 * Discussions and help at `Google Group`_
 * For reporting a bug use `GitHub Issues`_
 
-.. |travis-develop| image:: https://img.shields.io/travis/Fantomas42/django-blog-zinnia/develop.svg
-   :alt: Build Status - develop branch
-   :target: http://travis-ci.org/Fantomas42/django-blog-zinnia
-.. |coverage-develop| image:: https://img.shields.io/coveralls/Fantomas42/django-blog-zinnia/develop.svg
-   :alt: Coverage of the code
-   :target: https://coveralls.io/r/Fantomas42/django-blog-zinnia
 .. |latest-version| image:: https://img.shields.io/pypi/v/django-blog-zinnia.svg
    :alt: Latest version on Pypi
    :target: https://pypi.python.org/pypi/django-blog-zinnia/
@@ -128,7 +146,5 @@ More information and help available at these URLs:
 .. _`Branchspot`: https://www.branchspot.com/blog/
 .. _`Code repository`: https://github.com/Fantomas42/django-blog-zinnia
 .. _`Documentation`: http://docs.django-blog-zinnia.com/
-.. _`Travis CI server`: http://travis-ci.org/Fantomas42/django-blog-zinnia
-.. _`Coverage report`: https://coveralls.io/r/Fantomas42/django-blog-zinnia
 .. _`Google Group`: http://groups.google.com/group/django-blog-zinnia/
 .. _`GitHub Issues`: https://github.com/Fantomas42/django-blog-zinnia/issues/
