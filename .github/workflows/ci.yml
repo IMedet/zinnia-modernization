@@ -67,7 +67,7 @@ jobs:
         run: |
           coverage report
           coverage xml
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: matrix.coverage
         with:
           name: coverage-xml
@@ -89,7 +89,7 @@ jobs:
           /tmp/old/bin/pip install -q "django==4.2.*"
           python -m venv /tmp/new && /tmp/new/bin/pip install -q -r requirements/prod.txt -e .
       - run: tools/check_migrations.sh /tmp/old/bin/python /tmp/new/bin/python | tee migrations.log
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: migrations-log
           path: migrations.log
