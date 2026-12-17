@@ -4,8 +4,11 @@ from logging import getLogger
 from threading import Thread
 from urllib.parse import urlsplit
 from urllib.request import urlopen
-from xmlrpc.client import Error
-from xmlrpc.client import ServerProxy
+# B411 reviewed: CPython 3.12+ ships expat 2.6+, which rejects entity
+# expansion attacks (billion laughs, quadratic blowup); xmlrpc.client never
+# resolves external entities. See docs/adr/0003-xml-parsing.md.
+from xmlrpc.client import Error  # nosec B411
+from xmlrpc.client import ServerProxy  # nosec B411
 
 from bs4 import BeautifulSoup
 
@@ -122,6 +125,9 @@ class ExternalUrlsPinger(Thread):
         Check if the URL is an external URL.
         """
         url_splitted = urlsplit(url)
+        if url_splitted.scheme not in ('http', 'https'):
+            # never fetch file:, ftp:, data: ... links found in an entry
+            return False
         if not url_splitted.netloc:
             return False
         return url_splitted.netloc != urlsplit(site_url).netloc
@@ -156,7 +162,8 @@ class ExternalUrlsPinger(Thread):
 
         for url in urls:
             try:
-                page = urlopen(url)
+                # only http(s) URLs reach this point, see is_external_url()
+                page = urlopen(url)  # nosec B310
                 headers = page.info()
 
                 server_url = headers.get('X-Pingback')

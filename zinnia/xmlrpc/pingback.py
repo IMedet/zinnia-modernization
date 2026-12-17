@@ -78,11 +78,16 @@ def pingback_ping(source, target):
         if source == target:
             return UNDEFINED_ERROR
 
+        if urlsplit(source).scheme not in ('http', 'https'):
+            # the source comes from an anonymous XML-RPC call: refuse
+            # file:, ftp:, data: ... so the server never reads local files
+            return UNDEFINED_ERROR
+
         site = Site.objects.get_current()
         try:
             document = ''.join(map(
                 lambda byte_line: byte_line.decode('utf-8'),
-                urlopen(source).readlines()))
+                urlopen(source).readlines()))  # nosec B310
         except (HTTPError, URLError):
             return SOURCE_DOES_NOT_EXIST
 
